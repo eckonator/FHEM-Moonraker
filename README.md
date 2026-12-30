@@ -257,6 +257,8 @@ Unter `www/moonraker/index.html` liegt eine Single-File-Webapp (gleicher Aufbau 
 - **Letzter Druck** und Geräteinfos (Moonraker-Version, Host-CPU)
 - **Verlaufs-Charts** (Tab): Temperaturen und Fortschritt über 6 h / 24 h / 7 Tage aus DbLog
 
+<img src="screenshots/webapp-live.png" width="48%" alt="Webapp Screenshot Live"> <img src="screenshots/webapp-verlauf.png" width="48%" alt="Webapp Screenshot Verlauf">
+
 ### Webapp installieren
 
 ```bash
