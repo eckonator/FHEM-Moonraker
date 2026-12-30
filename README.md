@@ -3,7 +3,7 @@
 FHEM-Modul für **Klipper-3D-Drucker** – verbindet sich über die Websocket-Schnittstelle von [Moonraker](https://github.com/Arksine/moonraker) direkt mit dem Drucker, ohne Home Assistant, ohne MQTT-Broker und ohne Polling.
 
 > Entwickelt für: **Anycubic 4Max mit Klipper** (Moonraker v0.11, Mainsail), sollte mit jedem Klipper/Moonraker-Drucker funktionieren  
-> **Status:** Version 1.1.0. Status-Readings, Restzeit, Schicht und Kamerabild laufen im Praxistest am echten Drucker. Die **Steuerbefehle** (Pause, Abbrechen, Temperaturen …) sind **noch nicht am echten Drucker getestet**. Rückmeldungen per Issue sind willkommen.
+> **Status:** Version 1.1.1. Status-Readings, Restzeit, Schicht und Kamerabild laufen im Praxistest am echten Drucker. Die **Steuerbefehle** (Pause, Abbrechen, Temperaturen …) sind **noch nicht am echten Drucker getestet**. Rückmeldungen per Issue sind willkommen.
 
 ---
 

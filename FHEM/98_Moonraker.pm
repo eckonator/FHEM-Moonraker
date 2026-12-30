@@ -29,7 +29,7 @@ use MIME::Base64 ();
 
 use vars qw(%defs %attr %readyfnlist $init_done $readingFnAttributes);
 
-my $Moonraker_VERSION = "1.1.0";
+my $Moonraker_VERSION = "1.1.1";
 my $Moonraker_json;
 
 ##############################################################################
@@ -583,6 +583,26 @@ sub Moonraker_UpdateReadings {
   my $meta = $hash->{helper}{meta} // {};
   my $ps   = ref($st->{print_stats}) eq 'HASH' ? $st->{print_stats} : {};
   my %r;
+
+  # status not (yet) known, e.g. right after define/reconnect: only connection and host readings,
+  # otherwise progress, layer, temperatures ... would be written as 0
+  if(!$hash->{helper}{subscribed} || ref($st->{print_stats}) ne 'HASH') {
+    if(AttrVal($name, 'hostReadings', 1)) {
+      my $hs = $hash->{helper}{host} // {};
+      $r{hostCpuTemp}  = Moonraker_round1($hs->{cpuTemp});
+      $r{hostCpuUsage} = defined($hs->{cpu}) ? int($hs->{cpu} + 0.5) : undef;
+    }
+    my $ks0 = $st->{webhooks}{state};
+    if(!Moonraker_isConnected($hash))       { $r{state} = 'disconnected'; }
+    elsif(defined($ks0) && $ks0 ne 'ready') { $r{state} = "klippy $ks0"; }
+    readingsBeginUpdate($hash);
+    for my $k (sort keys %r) {
+      next if(!defined($r{$k}));
+      readingsBulkUpdateIfChanged($hash, $k, Moonraker_bytes($r{$k}));
+    }
+    readingsEndUpdate($hash, 1);
+    return;
+  }
 
   # klippy / job state
   my $ks = $st->{webhooks}{state} // 'unknown';
